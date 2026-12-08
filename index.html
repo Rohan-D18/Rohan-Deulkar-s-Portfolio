@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohan Deulkar · Portfolio</title>
+<meta name="claude:search" content="A personal design portfolio website, with an about-me section on heritage and hobbies, for an engineering student moving from electrical engineering toward product design, product management and wearable technology UX. It tells his path through a circuit-trace diagram on a deep blue band, then shows annotated case studies, a timeline of experience, a resume and contact details. Also known as a UX portfolio, designer website or case study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, direct, a little engineer: a hardware person turning toward people and products
+   IDEA a circuit board: one trace that started at electrical engineering and branches into three destinations
+   PICTURE that trace, with each experience as a via and three glowing end pads: product design, product management, wearable UX
+   COLOUR blueprint blue as the dominant field, white sheets, signal orange for destinations and gaps
+   TYPE Space Grotesk 600 display + Inter text
+   LAYOUT blue hero (story + trace), direction cards, path timeline, case studies as drawing sheets, resume, blue contact footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#121722,#e9edf5);--mute:light-dark(#4d5666,#a3adbf);--blue:light-dark(#1b47c9,#16307f);--blue2:light-dark(#e9effc,#131c33);--link:light-dark(#1b47c9,#8fb0ff);--sig:light-dark(#e2510f,#ff7a3d);--rule:light-dark(#d5dbe6,#283041);--card:light-dark(#f6f8fc,#121926)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;border-bottom:1px solid #ffffff30}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px);max-width:none}
+.nav b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;margin-right:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:500;padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-color:#fff}
+@media(max-width:520px){.nav b{width:100%}.nav a{padding:6px 2px;min-height:36px}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap"><b>Rohan Deulkar</b><a href="#about">About me</a><a href="#direction">What I'm after</a><a href="#path">My path</a><a href="#work">Work</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.hero .lede{font-size:clamp(18px,2vw,21px);margin:18px 0 14px;color:#e6ecff}
+.hero p{color:#dbe3ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.solid{background:#fff;color:#16307f}
+.trace{width:100%;height:auto;display:block}
+.trace text{font:600 14px Inter,sans-serif;fill:#fff}.trace .s{font-weight:400;fill:#c8d4ff;font-size:12px}
+.trace .t{stroke:#fff;stroke-width:3;fill:none;stroke-linejoin:round}
+.trace .go{stroke:#ff8a4d;stroke-width:3;fill:none;stroke-dasharray:7 6;animation:flow 1.4s linear infinite}
+.trace .via{fill:#16307f;stroke:#fff;stroke-width:3}
+.trace .pad{fill:#ff8a4d;stroke:#fff;stroke-width:2}.trace .pl{fill:#16307f;font-size:13px}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.trace{max-width:420px;margin:auto}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+ <div>
+  <h1>I started out wiring circuits. Now I want to design the products people wear and rely on.</h1>
+  <p class="lede">I'm Rohan, a Human Centered Design and Engineering student at the University of Washington, working toward a dual degree with Informatics and moving toward product design, product management and wearable technology UX.</p>
+  <p>After my first internship, I planned to become an electrical engineer, and I've since spent two summers in building automation and, since April, on a drone avionics team. The hardware was interesting, but the moments that stuck with me were about people: installers waiting on a drawing, a project stalled because one fact never got handed off, a website that looked fine but was confusing to use. I want to work where engineering meets the person on the other end of it.</p>
+  <div class="cta"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#path">How I got here</a></div>
+ </div>
+ <svg class="trace" viewBox="0 0 360 450" role="img" aria-label="Circuit trace of my path: building automation, a plan for electrical engineering, drone avionics, UX evaluation and placement into Human Centered Design and Engineering, branching into product design, product management and wearable UX.">
+  <path class="t" d="M30 22 V300"/>
+  <circle class="via" cx="30" cy="30" r="9"/><text x="54" y="28">Building automation</text><text class="s" x="54" y="45">First internship, summer 2025</text>
+  <circle class="via" cx="30" cy="94" r="9"/><text x="54" y="92">Planned on electrical engineering</text><text class="s" x="54" y="109">Started at UW, engineering undeclared</text>
+  <circle class="via" cx="30" cy="158" r="9"/><text x="54" y="156">Drone avionics</text><text class="s" x="54" y="173">Washington Aerial Robotics</text>
+  <circle class="via" cx="30" cy="222" r="9"/><text x="54" y="220">UX evaluation</text><text class="s" x="54" y="237">Rating AI-built sites at Handshake</text>
+  <circle class="via" cx="30" cy="286" r="9"/><text x="54" y="284">Placed into HCDE</text><text class="s" x="54" y="301">My first choice, then Chews</text>
+  <path class="go" d="M30 295 V330 H62 V372"/><path class="go" d="M30 330 H180 V372"/><path class="go" d="M180 330 H298 V372"/>
+  <rect class="pad" x="6" y="372" width="112" height="62" rx="8"/><text class="pl" x="18" y="398">Product</text><text class="pl" x="18" y="418">design</text>
+  <rect class="pad" x="124" y="372" width="112" height="62" rx="8"/><text class="pl" x="136" y="398">Product</text><text class="pl" x="136" y="418">management</text>
+  <rect class="pad" x="242" y="372" width="112" height="62" rx="8"/><text class="pl" x="254" y="398">Wearable</text><text class="pl" x="254" y="418">tech UX</text>
+ </svg>
+</div></header>
+
+<style>
+.dir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.dcard{border:1px solid var(--rule);border-top:6px solid var(--sig);border-radius:8px;padding:22px;background:var(--card)}
+.dcard h3{margin-bottom:10px}
+.dcard p{font-size:16px}.dcard .ev{font-size:15px;color:var(--mute);margin:0;padding-top:10px;border-top:1px solid var(--rule)}
+.intro{font-size:18px;margin-top:14px}
+@media(max-width:860px){.dir{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);align-items:start}
+.me .big{font-size:clamp(19px,2vw,22px);line-height:1.5}
+.trait{border-left:4px solid var(--link);padding:4px 0 4px 16px;margin:18px 0}
+.trait b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;display:block;margin-bottom:2px}.trait p{margin:0}
+.ints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.int{border-radius:10px;padding:18px 20px;background:var(--card);border:1px solid var(--rule)}
+.int h3{font-size:20px;margin-bottom:6px}.int p{margin:0;font-size:15.5px}
+.int .to{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--sig)}
+@media(max-width:860px){.me{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ints{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap me">
+ <div>
+  <h2>Who I am</h2>
+  <p class="big" style="margin-top:16px">I'm Mexican and Indian, and growing up between two cultures made me naturally curious about other people and how they see the world.</p>
+  <div class="trait"><b>Curious about perspectives</b><p>I speak Spanish fluently, and I'm used to moving between different ways of seeing things. That's the core of design research: understanding someone before deciding what they need.</p></div>
+  <div class="trait"><b>Resilient, and myself</b><p>I have a twin brother. Being constantly paired with someone taught me to show up as my own person and represent myself authentically. In a room of engineers, sales and field crews, that's what lets me speak up for the user and for my own ideas.</p></div>
+ </div>
+ <div>
+  <h3 style="margin-bottom:14px">What I'm into, and where it shows up</h3>
+  <div class="ints">
+   <div class="int"><h3>Cooking</h3><p>I meal prep as a student, and it's where Chews came from.</p><span class="to">→ Product design</span></div>
+   <div class="int"><h3>Thrifting &amp; fashion</h3><p>I care about how things look and fit, and what they say about the person wearing them.</p><span class="to">→ Wearable tech UX</span></div>
+   <div class="int"><h3>Tech</h3><p>From soldering drone electronics to rating AI-built websites, I like knowing how things work inside.</p><span class="to">→ Wearables and product</span></div>
+   <div class="int"><h3>Sports</h3><p>Soccer, football, basketball and lacrosse. Teams win when everyone knows the play.</p><span class="to">→ Product management</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="direction" style="background:var(--blue2)"><div class="wrap">
+ <h2>What I'm working toward</h2>
+ <p class="intro">I'm still early, and I'm exploring three directions that all sit between hardware and people. Here's why each one pulls at me, and what I already bring to it.</p>
+ <div class="dir">
+  <div class="dcard"><h3>Product design</h3><p>I like figuring out what someone actually needs before deciding what to build. With Chews, I designed a meal prep planner from a problem I lived, then caught that my first idea was the weakest part. My curiosity about how other people live is what keeps me asking whether a problem is real.</p><p class="ev"><b>What I bring:</b> problem framing, prototyping, visual identity, and Fusion 360 and 3D printing for physical ideas.</p></div>
+  <div class="dcard"><h3>Product management</h3><p>The hardest problems I've seen weren't technical. They were handoffs: sales, engineering, programmers and field crews working from different information. I've spent a lot of time in the turnover meetings where that gets sorted out, and sports taught me the same thing: a team only works when everyone knows the plan.</p><p class="ev"><b>What I bring:</b> cross-team communication, managing a bill of materials, and a habit of bringing a specific answer to confirm instead of an open question.</p></div>
+  <div class="dcard"><h3>Wearable tech UX</h3><p>Wearables are where my two worlds meet. On the drone team, every gram mattered under a one-pound limit per vehicle. A wearable has the same tight constraints, plus a person who has to live with it all day. As someone into fashion, I know that people only keep wearing what they actually like how they look in.</p><p class="ev"><b>What I bring:</b> hands-on electronics (soldering, circuit prototyping, compact layouts) and experience judging whether an interface is easy to use.</p></div>
+ </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:9.5em 28px minmax(0,1fr);gap:16px;position:relative;padding-bottom:26px}
+.tl .when{font:600 15px "Space Grotesk",Inter,sans-serif;color:var(--mute);text-align:right;padding-top:2px;white-space:nowrap}
+.tl .dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--link);background:var(--bg);margin:3px 4px 0;z-index:1}
+.tl li::after{content:"";position:absolute;left:calc(9.5em + 16px + 13px);top:26px;bottom:0;border-left:3px solid var(--rule)}
+.tl li:last-child::after{display:none}.tl li.next .dot{border-style:dashed;border-color:var(--sig)}.tl li.next b{color:var(--sig)}.tl li.now .dot{background:var(--sig);border-color:var(--sig)}
+.tl b{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;display:block}
+.tl .org{color:var(--mute);font-size:15px;display:block;margin-bottom:6px}
+.tl p{margin:0}.tl .lesson{margin-top:8px;padding-left:12px;border-left:3px solid var(--sig);font-size:15.5px}
+.side{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.facts{border:1px solid var(--rule);border-radius:8px;padding:20px 22px;background:var(--card);position:sticky;top:90px}
+.facts h3{font-size:19px;margin-bottom:10px}.facts ul{margin:0;padding-left:1.15em}.facts li{margin-bottom:8px}
+@media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}.facts{position:static}}
+@media(max-width:560px){.tl li{grid-template-columns:28px minmax(0,1fr)}.tl .when{grid-column:2;grid-row:1;text-align:left}.tl .dot{grid-row:1/3;grid-column:1}.tl li>div:last-child{grid-column:2}.tl li::after{left:13px}}
+</style>
+<section class="band" id="path"><div class="wrap side">
+ <div>
+  <h2>How I got here</h2>
+  <p class="intro">Each step taught me something about the people on the other side of the technology.</p>
+  <ol class="tl">
+   <li><span class="when">Summer 2025</span><span class="dot"></span><div><b>Building automation intern</b><span class="org">ATS Automation</span><p>I helped retrofit the HVAC controls at Mountlake Terrace High School: wiring controllers, running VAV checkouts and point-to-point tests, and drawing controller schematics in AutoCAD for installers.</p><p class="lesson">A clear drawing cut installers' wiring errors. Good design isn't only for screens.</p></div></li>
+   <li><span class="when">Next</span><span class="dot"></span><div><b>The plan: electrical engineering</b><p>After a summer of wiring and controls, I expected to become an electrical engineer.</p></div></li>
+   <li><span class="when">Sep 2025</span><span class="dot"></span><div><b>Started at UW, engineering undeclared</b><span class="org">University of Washington · expected 2029</span><p>I started in engineering without a declared major, which gave me room to try both hardware and design before choosing.</p></div></li>
+   <li><span class="when">Apr 2026 – now</span><span class="dot"></span><div><b>Avionics engineer</b><span class="org">Washington Aerial Robotics</span><p>I prototype and assemble onboard electronics, including electronic speed controllers, for a four-drone autonomous swarm in the International Aerial Robotics Competition, keeping each drone under a one-pound limit.</p><p class="lesson">Size and weight limits force every decision to earn its place, the same pressure a wearable faces.</p></div></li>
+   <li><span class="when">Jun – Sep 2026</span><span class="dot"></span><div><b>Engineering intern</b><span class="org">Environmental Controls Corp.</span><p>I authored AutoCAD drawing packages, wrote Alerton DDC programs and sequences of operations, managed bills of materials, and sat in turnover meetings between engineering, programmers, sales and field technicians.</p><p class="lesson">The biggest delays came from missing information between teams. That's a product management problem, and it's the subject of one of my case studies.</p></div></li>
+   <li><span class="when">Jun 2026 – now</span><span class="dot"></span><div><b>AI evaluator</b><span class="org">Handshake</span><p>I compare AI-generated websites and images for layout hierarchy, accuracy, responsiveness and usability, and write structured feedback on what's broken and why.</p><p class="lesson">Judging interface after interface has trained my eye for what makes something confusing.</p></div></li>
+   <li><span class="when">Major placement</span><span class="dot"></span><div><b>Placed into Human Centered Design and Engineering</b><span class="org">UW engineering placement · my first choice</span><p>On the placement form, I ranked HCDE first and electrical engineering second, and I was placed into HCDE. I still love the hardware, but I want my work to start with the person using it.</p></div></li>
+   <li class="now"><span class="when">Nov 2026</span><span class="dot"></span><div><b>Designed my first product: Chews</b><p>A meal prep planner for college students, from problem to working prototype. My first project after joining HCDE, and where I started doing design on purpose.</p></div></li>
+   <li class="next"><span class="when">Next</span><span class="dot"></span><div><b>Applying to Informatics for a dual degree</b><span class="org">University of Washington · in progress</span><p>I'm working toward applying to Informatics as a second degree alongside HCDE. HCDE teaches me how to understand people; Informatics would add the information systems and data side, which is what product managers and designers of connected devices like wearables work with every day.</p></div></li>
+  </ol>
+ </div>
+ <aside class="facts" aria-label="About me">
+  <h3>A few things about me</h3>
+  <ul>
+   <li>Based in Seattle, studying at UW through 2029.</li>
+   <li>Working toward applying to Informatics for a dual degree with HCDE.</li>
+      <li>Comfortable on both sides of a product: soldering iron and AutoCAD, or Figma and a user's feedback.</li>
+   <li>Certified operator of Alerton Compass 2.0, the building automation software behind large facilities.</li>
+   <li>When I'm blocked, I look for the answer myself first, then ask "Is it this?" instead of "What is it?"</li>
+  </ul>
+ </aside>
+</div></section>
+
+<style>
+.sheet{border:1.5px solid var(--ink);border-radius:4px;position:relative}
+.tblock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end;border-bottom:1.5px solid var(--ink);padding:18px clamp(16px,3vw,28px)}
+.tblock small{color:var(--mute);font-size:14px;text-align:right}
+.sbody{padding:clamp(18px,3vw,32px) clamp(16px,3vw,28px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--link)}
+.card .k{font-size:14px;color:var(--mute)}.card .go{margin-top:auto;color:var(--link);font-weight:600}
+.card img{width:100%;height:150px;object-fit:cover;object-position:top left;border-radius:6px;border:1px solid var(--rule)}
+.card .ph{height:150px;border-radius:6px;background:var(--blue);display:grid;place-items:center;color:#fff;font:600 15px "Space Grotesk",Inter,sans-serif;padding:16px;text-align:center}
+.pair{margin-top:22px;padding:16px 18px;border-left:4px solid var(--link);background:var(--blue2);border-radius:0 8px 8px 0}
+.pair p{margin:0}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}.tblock{grid-template-columns:minmax(0,1fr)}.tblock small{text-align:left}}
+</style>
+<section class="band" id="work"><div class="wrap sheet">
+ <div class="tblock"><h2>Selected work</h2><small>Two case studies · 2026</small></div>
+ <div class="sbody">
+  <div class="cards">
+   <a class="card" href="#chews"><img src="img/chews-header.webp" alt="The Chews app header with its logo and a large start-cooking time of 4:50 PM" loading="lazy" width="1400" height="455"><span class="k">Product design · Personal project</span><h3>Chews: a meal prep planner for college students</h3><span>A working prototype that times meal prep backward from dinner, and the moment I realized my original idea was the weakest part.</span><span class="go">Read case study →</span></a>
+   <a class="card" href="#boiler"><div class="ph">Sales → Engineering ✕ → Installers → Programmers → Commissioning</div><span class="k">Product management lens · Engineering internship</span><h3>The boiler with no model number</h3><span>A project arrived with the key fact missing, and a whole team stalled behind me. How I found the answer in half a day, and the process I kept.</span><span class="go">Read case study →</span></a>
+  </div>
+  <div class="pair"><p><b>Why these two together:</b> Chews is a problem I chose and framed myself, including catching when my own framing was wrong. The boiler job was a problem inside someone else's system, solved under rules I couldn't change. Together, they show how I'd work as a designer and as a product manager.</p></div>
+ </div>
+</div></section>
+
+<style>
+.cs{border-top:1.5px solid var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--rule);border-radius:8px;margin:22px 0 28px;overflow:hidden}
+.meta div{padding:12px 16px;border-right:1px solid var(--rule)}.meta div:last-child{border:0}
+.meta span{display:block;font-size:14px;color:var(--mute)}
+.cs h3{margin:34px 0 12px}
+.lead{font-size:18px}
+.flag{border-left:4px solid var(--sig);padding:2px 0 2px 16px;margin:18px 0}
+.rail{list-style:none;margin:8px 0 0;padding:0;counter-reset:s;display:grid;gap:0}
+.rail li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;position:relative;padding-bottom:22px}
+.rail li::before{content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--link);display:grid;place-items:center;font:600 18px "Space Grotesk";color:var(--link);background:var(--bg);z-index:1}
+.rail li::after{content:"";position:absolute;left:21px;top:44px;bottom:0;border-left:2px solid var(--rule)}
+.rail li:last-child::after{display:none}
+.rail b{font-family:"Space Grotesk";font-size:18px;display:block;margin:8px 0 4px}
+.rail p{margin:0 0 4px}.rail .why{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{border:1px solid var(--rule);border-radius:8px;padding:18px 20px;background:var(--card)}
+.box h4{font:600 17px "Space Grotesk";margin:0 0 8px}
+.box p:last-child{margin:0}
+ol.proc{margin:0;padding-left:1.3em}ol.proc li{margin-bottom:6px}
+@media(max-width:760px){.meta,.cols{grid-template-columns:minmax(0,1fr)}.meta div{border-right:0;border-bottom:1px solid var(--rule)}}
+.chain{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:center;margin:22px 0;padding:22px;background:var(--blue);border-radius:10px;color:#fff}
+.chain svg{width:100%;height:auto}.chain text{font:600 13px Inter,sans-serif;fill:#fff}.chain .s{font-weight:400;fill:#c8d4ff;font-size:11.5px}
+.wire{stroke:#fff;stroke-width:2.5;fill:none}.cut{stroke:#ff8a4d;stroke-width:2.5;stroke-dasharray:6 6;fill:none;animation:flow 1.4s linear infinite}
+.chain figcaption{color:#dbe3ff;max-width:46ch}.chain figcaption b{color:#fff}
+@media(max-width:760px){.chain{grid-template-columns:minmax(0,1fr)}.chain svg{max-width:360px;margin:auto}}
+</style>
+<style>
+.fig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin:22px 0 34px}
+.fig.flip>.shot{order:2}
+.shot{position:relative;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fbf6ea}
+.shot img{display:block;width:100%;height:auto}
+.pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--sig);color:#fff;font:700 15px "Space Grotesk";display:grid;place-items:center;box-shadow:0 0 0 3px #fff,0 2px 6px #0004}
+.notes h4{font:600 20px "Space Grotesk";margin:0 0 10px}
+.notes ol{list-style:none;padding:0;margin:0;counter-reset:n}
+.notes li{counter-increment:n;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;margin-bottom:14px}
+.notes li::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--sig);color:#fff;font:700 15px "Space Grotesk";display:grid;place-items:center}
+.rank{display:grid;gap:10px;margin:8px 0}
+.rank div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 16px;border-radius:8px;background:var(--card);border:1px solid var(--rule)}
+.rank b{font-family:"Space Grotesk"}
+.rank .top{border-left:5px solid #3f8f3a}.rank .mid{border-left:5px solid #7fb35a}.rank .low{border-left:5px solid var(--sig)}.rank .rival{border-left:5px solid var(--mute)}
+.sw{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0 4px;font-size:15px}
+.sw span{display:flex;align-items:center;gap:8px}.sw i{width:22px;height:22px;border-radius:5px;border:1.5px solid #111}
+@media(max-width:760px){.fig{grid-template-columns:minmax(0,1fr)}.fig.flip>.shot{order:0}.rank div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band" id="chews" style="padding-top:0"><div class="wrap sheet">
+ <div class="tblock"><h2>Chews: meal prep, timed backward from dinner</h2><small>Case study 1 · Product design · November 2026</small></div>
+ <div class="sbody">
+  <p class="lead">College students buy groceries with good intentions, then the food goes bad before they cook it. I designed and built a working prototype to help, and partway through I learned that the problem I started with wasn't the one that mattered most.</p>
+  <div class="meta"><div><span>My role</span>Researcher, designer, builder of the prototype, and its first user</div><div><span>For</span>College students cooking for themselves on a tight budget and a packed schedule</div><div><span>Status</span>Working prototype; not yet tested with other students</div></div>
+
+  <h3>The problem</h3>
+  <p><b>What happens:</b> the recipes students actually want to make are saved from TikTok and Instagram, in a folder they never open and in a format they can't cook from. Meanwhile, fresh food doesn't wait for a busy week. Chicken lasts about two days and avocados about three, so a few long study days turn groceries into trash, and that's money students can't spare. When nothing is ready, the fallback is the dining hall or takeout.</p>
+  <p class="flag"><b>How my framing changed:</b> I started with "students don't know when to start cooking around their classes." Partway through, I realized the bigger, more shared problem is food going bad and saved recipes never getting cooked.</p>
+
+  <h3>Step 1 · A prototype built around my own routine</h3>
+  <p>I meal prep as a student, so I started from my own pain point, and a clickable prototype let me test the idea instead of just describing it. You list your groceries, pick dishes and a "done by" time, and Chews works backward to a start time.</p>
+  <div class="fig">
+   <div class="shot"><img src="img/chews-ticket.webp" alt="Chews prep ticket for Tuesday, December 8, with a timeline lane per dish and a list of steps under large start times from 4:50 PM" width="844" height="955" loading="lazy"><span class="pin" style="left:62%;top:11.5%">1</span><span class="pin" style="left:5%;top:32%">2</span><span class="pin" style="left:93%;top:31%">3</span></div>
+   <div class="notes"><h4>The prep ticket</h4><ol>
+    <li><span><b>Solid vs. striped.</b> Each dish gets a lane. Solid blocks are hands-on time; striped blocks are hands-free time while food cooks on its own. Steps that can run together overlap.</span></li>
+    <li><span><b>Large hanging start times.</b> Like a line cook's order ticket, the time is the first thing you read for each step.</span></li>
+    <li><span><b>"+ Calendar" on every step.</b> Each step can become its own phone alert, so you can leave to study and come back on time.</span></li>
+   </ol><p>This session frees about 24 minutes to study while food cooks. The planner also has dorm and apartment setups, so a microwave-only student isn't shown oven recipes.</p></div>
+  </div>
+
+  <h3>Step 2 · Freshness estimates and a "Use it soon" tab</h3>
+  <p>I kept throwing out food I'd bought with good intentions. Showing what to cook before it spoils turns vague guilt into a specific next action, and most recipe apps don't do it.</p>
+  <div class="fig flip">
+   <div class="shot"><img src="img/chews-freshness.webp" alt="Chews kitchen panel listing groceries, with chicken thighs showing 2 days left in red and avocados showing 3 days left in amber" width="688" height="841" loading="lazy"><span class="pin" style="left:82%;top:56%">1</span><span class="pin" style="left:44%;top:76%">2</span></div>
+   <div class="notes"><h4>Countdowns, sorted by urgency</h4><ol>
+    <li><span><b>Red, amber, green.</b> Every grocery item gets a countdown, and the items that spoil first rise to the top.</span></li>
+    <li><span><b>Editable estimates.</b> Students can change the bought date, move an item to the freezer, or type their own number of days. The shelf-life numbers are my own estimates, so this matters.</span></li>
+   </ol></div>
+  </div>
+  <div class="fig">
+   <div class="shot"><img src="img/chews-use-it-soon.webp" alt="Chews Use it soon tab listing dishes tagged with what they use up, such as chicken thighs in 2 days and avocados in 3 days" width="663" height="810" loading="lazy"><span class="pin" style="left:88%;top:14%">1</span><span class="pin" style="left:88%;top:56%">2</span></div>
+   <div class="notes"><h4>"Use it soon"</h4><ol>
+    <li><span><b>A second view of the same dishes.</b> This tab shows only the dishes that use up what's about to spoil, most urgent first.</span></li>
+    <li><span><b>Tags say what each dish saves.</b> For example, "Uses up chicken thighs (2d), avocados (3d)." If the cook day falls after something goes bad, the plan warns you.</span></li>
+   </ol></div>
+  </div>
+
+  <h3>Step 3 · Adding a TikTok recipe in one step</h3>
+  <p>Most of my recipes come from TikTok and Instagram, and I expect many students' do too. Typing every step is exactly where people quit.</p>
+  <div class="fig flip">
+   <div class="shot"><img src="img/chews-import.webp" alt="Chews Add your own dish panel with a screenshot upload area, a caption text box, a Read recipe button and a manual entry form" width="560" height="1024" loading="lazy"><span class="pin" style="left:85%;top:25%">1</span><span class="pin" style="left:52%;top:49%">2</span></div>
+   <div class="notes"><h4>Import from a screenshot</h4><ol>
+    <li><span><b>The fast path comes first.</b> Students upload up to four screenshots or paste a caption, and AI fills in the dish name, ingredients and timed steps.</span></li>
+    <li><span><b>Nothing is saved until the student checks it.</b> I kept the manual form for family recipes and for fixing an import. The review step matters because imported times become reminder times.</span></li>
+   </ol></div>
+  </div>
+
+  <h3>Step 4 · I stopped building and asked: is this a real problem?</h3>
+  <p>Every feature so far came from my own habits. I needed to know whether I was designing for students or only for myself, so I paused, asked for a blunt critique of the concept (using AI as a critical reviewer), and ranked the features by how real the problem behind each one is.</p>
+  <div class="rank" role="list">
+   <div class="top" role="listitem"><b>Strongest</b><span><b>"Use it soon."</b> Food going bad is a cost students feel every week on a tight budget.</span></div>
+   <div class="mid" role="listitem"><b>Strong</b><span><b>Screenshot import.</b> Saved TikTok recipes rarely get cooked; this turns them into a plan.</span></div>
+   <div class="low" role="listitem"><b>Weakest</b><span><b>Timed reminders, my original idea.</b> Useful for big three- or four-dish sessions, but most students cook simple meals where the timing is obvious.</span></div>
+   <div class="rival" role="listitem"><b>Real competition</b><span><b>Doing nothing.</b> Winging it, the dining hall, takeout. Every extra step a student has to take is a place to quit.</span></div>
+  </div>
+  <p style="margin-top:12px">My original idea ended up at the bottom. That's the most important finding of the project so far.</p>
+
+  <h3>Step 5 · An identity students would want to open</h3>
+  <div class="fig">
+   <div class="shot" style="padding:18px"><img src="img/chews-logo.webp" alt="Chews logo: a bitten green leaf, a cartoon steak and a banana with thick black outlines" width="528" height="442" loading="lazy"></div>
+   <div class="notes"><p>The first version, called "Prep Line," had a heavy red header that felt like a utility. I renamed it Chews and moved to a menu-paper background with black text and four food accents. The logo is a bitten leaf, a cartoon steak and a banana, and its thick outlines keep it readable at app-icon size.</p>
+    <div class="sw"><span><i style="background:#D33A22"></i>Tomato red · actions</span><span><i style="background:#3F8F3A"></i>Leafy green · "you have it"</span><span><i style="background:#E8892B"></i>Orange · timeline</span><span><i style="background:#F5D03F"></i>Banana yellow · fills only</span></div>
+    <p style="margin-top:10px">Each colour has one main job. Banana yellow was too pale to read as text, so I only used it for fills.</p></div>
+  </div>
+
+  <h3>Where I ended up</h3>
+  <div class="cols">
+   <div class="box"><h4>Built</h4><p>A working, clickable prototype with four core pieces: a backward-timed prep plan, freshness countdowns with a "Use it soon" tab, screenshot recipe import, and a visual identity.</p></div>
+   <div class="box"><h4>Not yet</h4><p>No other students have used it. My evidence so far comes from my own use and one outside critique. Saved data stays in one browser, the shelf-life numbers are estimates, and a public version would pay an AI service for every import. Honest status: a strong hypothesis, not a validated solution.</p></div>
+  </div>
+
+  <h3>What I learned</h3>
+  <div class="cols">
+   <div class="box"><h4>About the people</h4><p>For students, the real competition isn't another app. It's doing nothing. A feature has to save more effort than it asks for.</p></div>
+   <div class="box"><h4>About my process</h4><p>Being my own user got me started fast, but I built four features before checking the first problem. On the boiler job, I brought a specific answer to confirm before acting. Here, I built answers before confirming the question.</p></div>
+  </div>
+  <div class="box" style="margin-top:18px"><h4>What I'd do next</h4><ol class="proc">
+   <li>Test with 10 students before adding anything: share the link, see who is still using it two weeks later without a reminder, and ask which feature they actually used. "Would you use this?" doesn't count, since almost everyone says yes.</li>
+   <li>If most use "Use it soon" and the import, reposition Chews around cutting food waste and make the timeline a bonus.</li>
+   <li>Replace my shelf-life guesses with the USDA's FoodKeeper data so the warnings can be trusted.</li>
+  </ol></div>
+ </div>
+</div></section>
+
+
+<section class="band" id="boiler" style="padding-top:0"><div class="wrap sheet">
+ <div class="tblock"><h2>The boiler with no model number</h2><small>Case study 2 · Engineering internship · Summer 2026</small></div>
+ <div class="sbody">
+  <p class="lead">A boiler replacement came to me from sales without the old boiler's model number. I couldn't draw the controls for a replacement without knowing what it had to connect to, and nobody downstream could start until my drawings existed.</p>
+  <div class="meta"><div><span>My role</span>Engineering intern, named author of the drawings</div><div><span>Team</span>Sales, project manager, my supervisor, installers, programmers, commissioning</div><div><span>Outcome</span>Unblocked in about half a day; boiler replaced</div></div>
+
+  <h3>The problem</h3>
+  <p><b>Who it affected:</b> the engineering team at a building automation controls company, and everyone after us: installers, programmers, commissioning, and the building owner waiting on all of us.</p>
+  <p><b>What went wrong:</b> projects often came from sales with critical information missing. Roughly one in three of my projects arrived without something: the final bill, the scope of work, third-party equipment, or a full device list. On one job, a device's description didn't even match the actual device.</p>
+  <p><b>Why it mattered:</b> this job stalled for a full workday. My drawings went to installers, then to programmers and commissioning, so a wrong guess from me would have carried through every step after mine.</p>
+  <figure class="chain"><svg viewBox="0 0 360 430" role="img" aria-label="Diagram of the handoff chain on this job: sales to engineering, with a broken link, then installers, programmers, commissioning and the building owner.">
+  <defs><g id="tb"><rect width="200" height="50" rx="6" fill="#ffffff14" stroke="#fff" stroke-width="2"/><circle cx="0" cy="25" r="5" fill="#16307f" stroke="#fff" stroke-width="2"/><circle cx="200" cy="25" r="5" fill="#16307f" stroke="#fff" stroke-width="2"/></g></defs>
+  <use href="#tb" x="80" y="10"/><text x="98" y="32">Sales</text><text class="s" x="98" y="48">Writes the project handoff</text>
+  <path class="cut" d="M280 35 H320 V108 H280"/><rect x="300" y="58" width="40" height="26" rx="4" fill="#ff8a4d"/><text x="309" y="76" style="fill:#16307f">?</text>
+  <use href="#tb" x="80" y="83"/><text x="98" y="105">Engineering (me)</text><text class="s" x="98" y="121">Drawings, BOM, schedule</text>
+  <path class="wire" d="M80 108 H40 V181 H80"/><use href="#tb" x="80" y="156"/><text x="98" y="178">Installers</text><text class="s" x="98" y="194">Wire it from my drawings</text>
+  <path class="wire" d="M280 181 H320 V254 H280"/><use href="#tb" x="80" y="229"/><text x="98" y="251">Programmers</text><text class="s" x="98" y="267">Program the controllers</text>
+  <path class="wire" d="M80 254 H40 V327 H80"/><use href="#tb" x="80" y="302"/><text x="98" y="324">Commissioning</text><text class="s" x="98" y="340">Test that it all works</text>
+  <path class="wire" d="M280 327 H320 V400 H280"/><use href="#tb" x="80" y="375"/><text x="98" y="397">Building owner</text><text class="s" x="98" y="413">Waiting on all of us</text>
+ </svg><figcaption><b>The handoff chain on this job.</b> One missing link between sales and me (the dashed orange line), and four teams waiting on the other side of it. Every arrow is a handoff, and any of them can break the same way.</figcaption></figure>
+
+  <h3>How I worked through it</h3>
+  <ol class="rail">
+   <li><div><b>Went to the source first</b><p>I asked the salesperson. They didn't know the model either.</p><p class="why">Fastest path if it worked. When it didn't, I knew the answer wasn't in the official handoff.</p></div></li>
+   <li><div><b>Looked for clues in what I already had</b><p>In the project files, I found that the old boiler was paired with a second boiler whose brand and model were listed.</p><p class="why">That narrowed the search from "any boiler" to one manufacturer.</p></div></li>
+   <li><div><b>Planned the research with my supervisor</b><p>We agreed on which specs mattered for the controls connection before I searched.</p><p class="why">It kept me from collecting data that didn't affect the drawings, and brought my supervisor's expertise in early.</p></div></li>
+   <li><div><b>Matched specs on the manufacturer's site</b><p>I worked backward from known specs, like the BTU rating, to find the matching model.</p><p class="why">I had the specs but not the name, so I went from specs to name.</p></div></li>
+   <li><div><b>Brought an answer, not a question</b><p>I brought the project manager one candidate model to confirm instead of asking "what boiler is this?", and kept my supervisor and the PM updated.</p><p class="why">A busy PM can answer yes or no fast, and it showed I'd done the work.</p></div></li>
+   <li><div><b>Verified compatibility</b><p>I confirmed the boiler could accept and output a 0–10V control signal to work with the existing controller.</p><p class="why">Matching the model wasn't enough. It had to connect to what was already there, and a mismatch found in the field would have cost far more.</p></div></li>
+   <li><div><b>Finished and handed off</b><p>About half a day after the stall, I finished the drawings, bill of materials and equipment schedule, and attended turnover meetings so every division had the same scope and next steps.</p></div></li>
+  </ol>
+
+  <h3>Where I ended up</h3>
+  <div class="cols">
+   <div class="box"><h4>What I made for the company</h4><p>I was the named author of the AutoCAD wiring and layout drawings, the bill of materials and the equipment schedule for the replacement. Installers used them to replace the boiler, followed by programmers and commissioning. The drawings belong to the company, so I can't show them here.</p></div>
+   <div class="box"><h4>How far I got</h4><p>This job was fully resolved: the drawings went to the installers and the boiler was replaced. I didn't fix the root cause. Incomplete handoffs kept happening on at least a third of my projects.</p></div>
+  </div>
+
+  <h3>The process I kept</h3>
+  <p>As an intern, I didn't have the authority to change how sales hands off projects. Instead, I turned what worked into a personal process I use whenever missing information blocks me, at work or in a group project.</p>
+  <div class="box"><ol class="proc">
+   <li><b>Ask the source once.</b> Go to whoever should have the answer first.</li>
+   <li><b>Take stock of what I already know.</b> Look through existing files and context for clues before waiting on anyone.</li>
+   <li><b>Agree on what actually matters.</b> Check with a lead or teammate so I don't research the wrong thing.</li>
+   <li><b>Work toward a specific answer.</b> Research until I have one candidate, not just a question.</li>
+   <li><b>Ask for confirmation, not answers.</b> "Is it this?" instead of "What is it?"</li>
+   <li><b>Verify it fits what exists.</b> Check the answer works with the rest of the system before finishing.</li>
+   <li><b>Keep everyone updated.</b> Share progress so the whole team works from the same information.</li>
+  </ol></div>
+  <p style="margin-top:14px"><b>In a group project:</b> if a teammate hands off research with no sources, I check our shared notes and drafts for where it came from, find the likely source myself, then ask "Is this the article you used?" instead of waiting for them to dig it up.</p>
+
+  <h3>What I learned</h3>
+  <div class="cols">
+   <div class="box"><h4>About the problem</h4><p>Missing information is a handoff design problem, not one person's mistake. Even the salesperson didn't have the model number.</p></div>
+   <div class="box"><h4>About my process</h4><p>Before waiting on someone, list what I already know and check the existing files. The clue was there the whole time.</p></div>
+  </div>
+  <div class="box" style="margin-top:18px"><h4>What I'd do differently</h4><p>Looking back, I'd propose a required-fields checklist for sales handoffs: model numbers, final bill, scope of work, third-party equipment, a full device list and verified device descriptions. I'd bring it up at a turnover meeting, since I was already in the room where divisions coordinated. It could turn a day-long stall into a five-minute check. This is a proposal in hindsight, not a change I made.</p></div>
+ </div>
+</div></section>
+
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(18px,4vw,48px)}
+.res h4{font:600 15px "Space Grotesk",Inter,sans-serif;color:var(--mute);margin:0 0 10px;letter-spacing:.01em}
+.item{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--rule)}.item:last-child{border:0;margin-bottom:0}
+.item b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;display:block}.item .w{color:var(--mute);font-size:15px;display:block;margin-bottom:6px}
+.item ul{margin:6px 0 0;padding-left:1.2em}.item li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.tags li{padding:6px 12px;border-radius:99px;background:var(--blue2);font-size:15px}
+.dl{display:inline-flex;margin-top:4px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="resume" style="padding-top:0"><div class="wrap sheet">
+ <div class="tblock"><h2>Resume</h2><small>Full resume available by email</small></div>
+ <div class="sbody res">
+  <div>
+   <h4>Education</h4>
+   <div class="item"><b>University of Washington</b><span class="w">Seattle · Sep 2025 – 2029</span><p style="margin:0">Human Centered Design and Engineering. I was placed into HCDE as my first choice, with electrical engineering as my second. I'm working toward applying to Informatics for a dual degree.</p></div>
+   <h4>Design &amp; product skills</h4>
+   <ul class="tags"><li>Problem framing</li><li>Prototyping</li><li>Usability evaluation</li><li>Visual identity</li><li>Figma &amp; FigJam</li><li>Adobe Photoshop</li><li>Cross-team handoffs</li><li>Bills of materials</li></ul>
+   <h4>Hardware &amp; engineering</h4>
+   <ul class="tags"><li>AutoCAD</li><li>Fusion 360</li><li>3D printing</li><li>Soldering</li><li>Circuit prototyping</li><li>Field wiring</li><li>Alerton DDC programming</li><li>Excel</li></ul>
+   <h4>Languages</h4>
+   <ul class="tags"><li>English</li><li>Spanish (fluent)</li></ul>
+   <h4>Certification</h4>
+   <div class="item"><b>Alerton Compass 2.0 Operator</b><span class="w">Issued by ATS Automation · Jul 2025</span></div>
+  </div>
+  <div>
+   <h4>Experience</h4>
+   <div class="item"><b>Avionics engineer</b><span class="w">Washington Aerial Robotics, University of Washington · Apr 2026 – present</span><ul>
+    <li>Miniaturize avionics layouts to meet the International Aerial Robotics Competition's one-pound limit per drone, avoiding weight penalties.</li>
+    <li>Prototype and assemble electronic speed controllers from circuit diagrams, with precise soldering of power and signal connections.</li>
+    <li>Integrate hardware with other sub-teams in weekly design reviews for a four-drone autonomous swarm.</li>
+   </ul></div>
+   <div class="item"><b>AI evaluator</b><span class="w">Handshake · Jun 2026 – present</span><ul>
+    <li>Evaluate and benchmark AI-generated websites for visual design, layout hierarchy, accuracy to the prompt and usability.</li>
+    <li>Analyze interactive elements, responsiveness and content structure to find usability flaws and visual bugs.</li>
+    <li>Write structured feedback to improve model accuracy and response quality.</li>
+   </ul></div>
+   <div class="item"><b>Engineering intern</b><span class="w">Environmental Controls Corp. · Jun – Sep 2026</span><ul>
+    <li>Produced 2D AutoCAD drawing packages: controller wiring schematics, panel layouts and field device placements for commercial HVAC systems.</li>
+    <li>Wrote Alerton DDC programs from written sequences of operations, and authored sequences of operations and equipment schedules.</li>
+    <li>Managed project bills of materials in Excel and joined turnover meetings connecting engineering, programmers, sales and field technicians.</li>
+   </ul></div>
+   <div class="item"><b>Building automation intern</b><span class="w">ATS Automation · Jun – Sep 2025</span><ul>
+    <li>Helped retrofit the HVAC controls at Mountlake Terrace High School: VAV checkouts, controller wiring and point-to-point testing.</li>
+    <li>Drew controller schematics in AutoCAD that helped installers reduce wiring errors.</li>
+   </ul></div>
+   <h4 style="margin-top:20px">Projects</h4>
+   <div class="item"><b>Chews · meal prep planner</b><span class="w">Personal project · Nov 2026</span><ul>
+    <li>Designed and built a working prototype with a backward-timed prep plan, freshness countdowns and AI-assisted recipe import.</li>
+    <li>Ranked features by how real their underlying problem is, and reframed the product around food waste.</li>
+   </ul></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.contact{background:var(--blue);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.contact p{color:#dbe3ff}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:600 clamp(20px,2.6vw,28px) "Space Grotesk",Inter,sans-serif}
+.mail a{color:#fff}
+.copy{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.foot{font-size:14px;color:#c8d4ff;margin-top:30px;padding-top:16px;border-top:1px solid #ffffff30;grid-column:1/-1;max-width:none}
+@media(max-width:760px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="contact band" id="contact"><div class="wrap">
+ <div><h2>Let's talk</h2><p style="margin-top:12px">I'm looking for internships and projects in product design, product management or wearable technology UX, especially where hardware meets the people using it. If you're building something people carry or wear, I'd love to hear about it.</p></div>
+ <div><div class="mail"><a href="mailto:rohand18@uw.edu">rohand18@uw.edu</a><button class="copy" id="copy" type="button">Copy email</button></div><p id="cst" role="status" style="margin-top:8px;min-height:1.6em"></p></div>
+</div></footer>
+
+<script>
+{
+const b=document.getElementById('copy'),s=document.getElementById('cst');
+b.addEventListener('click',()=>{try{navigator.clipboard.writeText('rohand18@uw.edu').then(()=>{s.textContent='Copied to your clipboard.'},()=>{s.textContent='Copy blocked here. The address is rohand18@uw.edu.'})}catch(e){s.textContent='Copy blocked here. The address is rohand18@uw.edu.'}});
+const links=[...document.querySelectorAll('.nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const l=links.find(a=>a.getAttribute('href')==='#'+e.target.id);if(l)l.setAttribute('aria-current','true')}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>io.observe(x))}
+}
+</script>
+</body>
+</html>
