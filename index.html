@@ -42,7 +42,8 @@ p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
 <style>
 .hero{background:var(--blue);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.hero h1{font-size:clamp(48px,7vw,80px);letter-spacing:-.03em;color:#ff8a4d}
+.hero .focus{display:inline-block;margin:0;padding:8px 14px;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:500}
 .hero .lede{font-size:clamp(18px,2vw,21px);margin:18px 0 14px;color:#e6ecff}
 .hero p{color:#dbe3ff}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -59,9 +60,9 @@ p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
 </style>
 <header class="hero band" id="top"><div class="wrap">
  <div>
-  <h1>I started out wiring circuits. Now I want to design the products people wear and rely on.</h1>
-  <p class="lede">I'm Rohan, a Human Centered Design and Engineering student at the University of Washington, working toward a dual degree with Informatics and moving toward product design, product management and wearable technology UX.</p>
-  <p>After my first internship, I planned to become an electrical engineer, and I've since spent two summers in building automation and, since April, on a drone avionics team. The hardware was interesting, but the moments that stuck with me were about people: installers waiting on a drawing, a project stalled because one fact never got handed off, a website that looked fine but was confusing to use. I want to work where engineering meets the person on the other end of it.</p>
+  <h1>Rohan Deulkar</h1>
+  <p class="lede">Designing for the people who use the technology. I'm a Human Centered Design and Engineering student at UW, working toward a dual degree with Informatics.</p>
+  <p class="focus">Exploring product design, product management and wearable tech UX.</p>
   <div class="cta"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#path">How I got here</a></div>
  </div>
  <svg class="trace" viewBox="0 0 360 450" role="img" aria-label="Circuit trace of my path: building automation, a plan for electrical engineering, drone avionics, UX evaluation and placement into Human Centered Design and Engineering, branching into product design, product management and wearable UX.">
@@ -88,6 +89,7 @@ p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
 </style>
 <style>
 .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,56px);align-items:start}
+.mehead{display:flex;align-items:center;gap:22px}.mehead img{width:clamp(110px,14vw,150px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--sig);flex:none}
 .me .big{font-size:clamp(19px,2vw,22px);line-height:1.5}
 .trait{border-left:4px solid var(--link);padding:4px 0 4px 16px;margin:18px 0}
 .trait b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;display:block;margin-bottom:2px}.trait p{margin:0}
@@ -100,7 +102,7 @@ p{margin:0 0 14px;max-width:68ch}a{color:var(--link)}
 </style>
 <section class="band" id="about"><div class="wrap me">
  <div>
-  <h2>Who I am</h2>
+  <div class="mehead"><img src="img/rohan.webp" alt="Portrait of Rohan Deulkar" width="560" height="560"><h2>Who I am</h2></div>
   <p class="big" style="margin-top:16px">I'm Mexican and Indian, and growing up between two cultures made me naturally curious about other people and how they see the world.</p>
   <div class="trait"><b>Curious about perspectives</b><p>I speak Spanish fluently, and I'm used to moving between different ways of seeing things. That's the core of design research: understanding someone before deciding what they need.</p></div>
   <div class="trait"><b>Resilient, and myself</b><p>I have a twin brother. Being constantly paired with someone taught me to show up as my own person and represent myself authentically. In a room of engineers, sales and field crews, that's what lets me speak up for the user and for my own ideas.</p></div>
